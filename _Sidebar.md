@@ -1,5 +1,9 @@
 ## Functions
-* test()
+* get()
+* get_raw()
+* write()
 
 ## Exceptions
-* TestError
+* WriteError
+* ConflictError
+* UnmodifiedError
