@@ -13,5 +13,5 @@ write(pagename, content, conflict)
                If provided, it will raise a ConflictError if the page has been updated since then to prevent overwriting new edits.
 
 ## Return value
-The timestamp that the edit reached the server.
+The timestamp that the edit is recorded as having on the server.
 Can be used for calculating latency or passing as the conflict parameter to a later `write()` call.
