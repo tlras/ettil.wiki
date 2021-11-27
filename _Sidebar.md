@@ -8,4 +8,3 @@
 * ConflictError
 * UnmodifiedError
 
-~
