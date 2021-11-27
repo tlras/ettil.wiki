@@ -14,4 +14,6 @@ write(pagename, content, conflict)
 
 ## Return value
 The timestamp that the edit is recorded as having on the server.
-Can be used for calculating latency or passing as the conflict parameter to a later `write()` call.
+Can be used for calculating latency or passing as the conflict parameter to a later `write()` call. 
+
+***Warning**: The ETT API prohibits you from writing content to a page if it is identical to what it already contains. If this condition occurs, ettil will raise an UnmodifiedError.*
