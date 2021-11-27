@@ -1,6 +1,6 @@
 ## Functions
 * get()
-* get_raw()
+* [get_raw()](https://github.com/tlras/ettil/wiki/get_raw())
 * [write()](https://github.com/tlras/ettil/wiki/write())
 
 ## Exceptions
