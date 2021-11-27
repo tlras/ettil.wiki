@@ -1,7 +1,7 @@
 ## Functions
-* get()
-* get_raw()
-* write()
+* get
+* get_raw
+* write
 
 ## Exceptions
 * WriteError
