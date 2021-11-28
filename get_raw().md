@@ -1,5 +1,5 @@
 Retreives *only* the text on a page without its metadata.
-This is slightly faster than get() and uses less bandwidth.
+This is slightly faster than [get()](https://github.com/tlras/ettil/wiki/get()) and uses less bandwidth.
 
 ## Syntax
 ```
