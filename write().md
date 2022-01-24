@@ -22,7 +22,7 @@ Can be used for calculating latency or passing as the conflict parameter to a la
 ```python
 # Add a line to /chatroom from your terminal!
 import ettil
-from sys import stderr
+from sys import exit, stderr
 
 page = ettil.get("chatroom")
 content = page.content.rstrip()
@@ -49,4 +49,5 @@ try:
                 continue
 except ettil.WriteError:
     print("Could not edit this page!", file=stderr)
+    exit(1)
 ```
