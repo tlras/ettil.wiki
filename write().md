@@ -24,16 +24,17 @@ Can be used for calculating latency or passing as the conflict parameter to a la
 import ettil
 from sys import stderr
 
-content = ettil.get_raw("chatroom").rstrip()
+page = ettil.get("chatroom")
+content = page.content.rstrip()
 print("{}\n".format(content))
 
 line = input("> ")
-new_content = "{}\n\n{}\n\n".format(content, line)
+new_content = "{}\n\n{}\n\n".format(page.content, line)
 
 override_conflict = False
 try:
     try:
-        ettil.write("chatroom", new_content, False)
+        ettil.write("chatroom", new_content)
     except ettil.ConflictError:
         while True:
             confirm = input(
@@ -41,7 +42,7 @@ try:
             ).strip().lower()
             
             if confirm == "y":
-                ettil.write("chatroom", new_content, True)
+                ettil.write("chatroom", new_content, page.timestamp)
             elif confirm == "" or confirm == "n":
                 pass
             else:
