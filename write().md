@@ -29,9 +29,8 @@ content = page.content.rstrip()
 print("{}\n".format(content))
 
 line = input("> ")
-new_content = "{}\n\n{}\n\n".format(page.content, line)
+new_content = "{}\n\n{}\n\n".format(content, line)
 
-override_conflict = False
 try:
     try:
         ettil.write("chatroom", new_content)
