@@ -17,3 +17,36 @@ The timestamp that the edit is recorded as having on the server.
 Can be used for calculating latency or passing as the conflict parameter to a later `write()` call. 
 
 ***Warning**: The ETT API prohibits you from writing content to a page if it is identical to what it already contains. If this condition occurs, write() will raise an UnmodifiedError.*
+
+## Example
+```python
+# Add a line to /chatroom from your terminal!
+import ettil
+from sys import stderr
+
+content = ettil.get_raw("chatroom").rstrip()
+print("{}\n".format(content))
+
+line = input("> ")
+new_content = "{}\n\n{}\n\n".format(content, line)
+
+override_conflict = False
+try:
+    try:
+        ettil.write("chatroom", new_content, False)
+    except ettil.ConflictError:
+        while True:
+            confirm = input(
+                "Page has been edited since last seen, continue? [y/N]: "
+            ).strip().lower()
+            
+            if confirm == "y":
+                ettil.write("chatroom", new_content, True)
+            elif confirm == "" or confirm == "n":
+                pass
+            else:
+                print("Response not understood, try again.")
+                continue
+except ettil.WriteError:
+    print("Could not edit this page!", file=stderr)
+```
